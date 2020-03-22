@@ -47,3 +47,13 @@ tuple也是一种list，唯一区别是tuple不可变。因此，tuple也可以�
 如果给定一个list或tuple，我们可以通过for循环来遍历这个list或tuple，这种遍历我们称为迭代（Iteration）。
 * 列表生成式
 在一个列表生成式中，for前面的if ... else是表达式，而for后面的if是过滤条件，不能带else。
+>>> [x for x in range(1, 11) if x % 2 == 0]
+[2, 4, 6, 8, 10]
+>>> [x if x % 2 == 0 else -x for x in range(1, 11)]
+[-1, 2, -3, 4, -5, 6, -7, 8, -9, 10]
+*生成器 一边循环一边计算的机制
+函数是顺序执行，遇到return语句或者最后一行函数语句就返回。而变成generator的函数，在每次调用next()的时候执行，遇到yield语句返回，再次执行时从上次返回的yield语句处继续执行。
+把一个列表生成式的[]改成()，就创建了一个generator：  (x * x for x in range(10))
+可迭代对象，迭代器 可以用isinstance()判断
+可以直接作用于for循环的对象统称为可迭代对象：Iterable。可以通过iter()函数获得一个Iterator对象。
+可以被next()函数调用并不断返回下一个值的对象称为迭代器：Iterator。
